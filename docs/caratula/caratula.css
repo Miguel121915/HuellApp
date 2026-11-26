@@ -9,7 +9,7 @@
 .caratula { height: 244mm; display: flex; flex-direction: column; font-family: "Inter", "Segoe UI", Arial, sans-serif; color: #14312e; break-after: page; page-break-after: always; }
 .caratula .escuela { display: flex; align-items: center; gap: 14pt; padding-bottom: 10pt; border-bottom: 4pt solid #75e6da; }
 .caratula .escuela img { height: 66pt; width: auto; }
-.caratula .escuela .utyp { height: 40pt; }
+.caratula .escuela .espacio { width: 66pt; flex: none; }
 .caratula .escuela .textos { flex: 1; text-align: center; }
 .caratula .universidad { font-family: "Fredoka", "Segoe UI", sans-serif; font-weight: 700; font-size: 17pt; color: #1b4f4a; margin: 0; }
 .caratula .division { font-size: 9.5pt; font-weight: 600; color: #0f6e63; margin: 2pt 0 0; text-transform: uppercase; letter-spacing: .4pt; }
