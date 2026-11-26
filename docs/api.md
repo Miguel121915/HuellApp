@@ -65,6 +65,10 @@ Más detalle en [`docs/ia.md`](ia.md).
 | `POST` | `/api/auth/2fa/activar` | sesión | `activar2fa` |
 | `POST` | `/api/auth/2fa/desactivar` | sesión | `desactivar2fa` |
 | `POST` | `/api/auth/registro-usuario` | público | `registroUsuario` |
+| `POST` | `/api/auth/verificar-correo` | público | `verificarCorreo` |
+| `POST` | `/api/auth/reenviar-codigo` | público | `reenviarCodigo` |
+| `POST` | `/api/auth/recuperar` | público | `recuperar` |
+| `POST` | `/api/auth/recuperar/confirmar` | público | `recuperarConfirmar` |
 | `POST` | `/api/auth/registro-refugio` | público | `registroRefugio` |
 | `GET` | `/api/auth/yo` | sesión | `yo` |
 | `GET` | `/api/auth/apelacion` | rol: refugio | `verApelacion` |
@@ -78,6 +82,13 @@ Más detalle en [`docs/ia.md`](ia.md).
 | `POST` | `/api/foro` | rol: usuario | `crear` |
 | `POST` | `/api/foro/{id}/comentarios` | rol: usuario | `comentar` |
 | `PUT` | `/api/foro/{id}/like` | rol: usuario | `like` |
+
+### Alertas
+
+| Método | Ruta | Quién puede | Función |
+| --- | --- | --- | --- |
+| `GET` | `/api/alertas` | público | `listar` |
+| `GET` | `/api/alertas/{id}` | público | `ver` |
 
 ### Refugios
 
@@ -179,6 +190,13 @@ Más detalle en [`docs/ia.md`](ia.md).
 | `GET` | `/api/refugio/mensajes` | rol: refugio, refugio aprobado | `recibidos` |
 | `PATCH` | `/api/refugio/mensajes/{id}` | rol: refugio, refugio aprobado | `responder` |
 
+### Perfil
+
+| Método | Ruta | Quién puede | Función |
+| --- | --- | --- | --- |
+| `GET` | `/api/perfil` | rol: usuario | `ver` |
+| `PUT` | `/api/perfil` | rol: usuario | `actualizar` |
+
 ### Requisitos
 
 | Método | Ruta | Quién puede | Función |
@@ -202,4 +220,12 @@ Más detalle en [`docs/ia.md`](ia.md).
 | `GET` | `/api/avisos` | sesión | `listar` |
 | `POST` | `/api/avisos/leidos` | sesión | `marcarLeidos` |
 
-Total: 94 rutas
+### Push
+
+| Método | Ruta | Quién puede | Función |
+| --- | --- | --- | --- |
+| `GET` | `/api/push/estado` | público | `estado` |
+| `POST` | `/api/push/registrar` | sesión | `guardarToken` |
+| `POST` | `/api/push/quitar` | sesión | `quitarToken` |
+
+Total: 105 rutas

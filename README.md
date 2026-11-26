@@ -23,9 +23,11 @@ Sitio web (HTML/JS) ──┘                          └──► Google Gemin
 | Documento | Contenido |
 | --- | --- |
 | [docs/informe/informe-final.pdf](docs/informe/informe-final.pdf) | Informe final del proyecto (Fundamentos de IA): problema, objetivos, marco conceptual, metodología, resultados, ética, conclusiones y referencias. Se genera desde `docs/informe/informe-final.html` |
+| [docs/documentacion-tecnica/documentacion-tecnica-huellapp.pdf](docs/documentacion-tecnica/documentacion-tecnica-huellapp.pdf) | Documentación técnica: arquitectura, base de datos, API, clientes, seguridad, instalación y despliegue |
 | [docs/Requerimientos-HuellApp.pdf](docs/Requerimientos-HuellApp.pdf) | Especificación de requerimientos (IEEE 830) |
+| [docs/base-de-datos/modelo-relacional-huellapp.pdf](docs/base-de-datos/modelo-relacional-huellapp.pdf) | Modelo relacional por rol (Oracle SQL Developer Data Modeler) |
 | [docs/manual-usuario.md](docs/manual-usuario.md) | Cómo se usa, por rol, y preguntas frecuentes |
-| [docs/api.md](docs/api.md) | Referencia de la API: las 94 rutas, quién puede usarlas, errores y sesión |
+| [docs/api.md](docs/api.md) | Referencia de la API: las 105 rutas, quién puede usarlas, errores y sesión |
 | [docs/base-de-datos.md](docs/base-de-datos.md) | Diagrama y tablas de Oracle |
 | [docs/ia.md](docs/ia.md) | Qué hace la IA, qué datos recibe y qué pasa sin cuota |
 | [docs/resultados-ia.md](docs/resultados-ia.md) | Métricas de la IA contra el método sin IA (moderación, KIRO, coincidencias); se repite con `php artisan ia:evaluar` |

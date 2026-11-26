@@ -43,11 +43,12 @@
 
   <h2>2. Servicios externos</h2>
   <ul>
-    <li><b>Gemini (Google):</b> lo llama la API para analizar fotos, comparar mascotas y responder en el asistente KIRO. Si un modelo está saturado, usa modelos de respaldo.</li>
+    <li><b>Gemini (Google):</b> lo llama la API en 7 funciones: analizar y comparar fotos, el asistente KIRO, resúmenes de solicitudes, guías de cuidado, borradores de descripción y moderación del foro. Si un modelo está saturado, usa modelos de respaldo.</li>
     <li><b>Cloudflare Turnstile:</b> el navegador muestra el CAPTCHA y la API verifica la respuesta con Cloudflare.</li>
     <li><b>Google Sign-In:</b> la app o la web obtienen el token de Google y la API lo valida.</li>
     <li><b>OpenStreetMap:</b> lo usan directamente la app y la web para dibujar los mapas; no pasa por la API.</li>
-    <li><b>Firebase Cloud Messaging:</b> pendiente (HU-19). Servirá para enviar notificaciones push con la app cerrada.</li>
+    <li><b>Firebase Cloud Messaging:</b> la API envía notificaciones push (HU-19) aunque la app o la página estén cerradas. En producción necesita las credenciales de Firebase y HTTPS.</li>
+    <li><b>Gmail (SMTP):</b> la API envía los códigos para verificar el correo y recuperar la contraseña.</li>
   </ul>
 
   <h2>3. Rutas de la API (<code>/api</code>)</h2>
@@ -83,8 +84,8 @@
     <li><b>systemd</b> mantiene la API encendida y la reinicia si se cae.</li>
     <li>Así habrá un link público, funcionará aunque las laptops estén apagadas y todos compartirán la misma carpeta de fotos.</li>
   </ul>
-  <p class="nota">Pendiente: crear la máquina virtual, instalar con <code>despliegue/instalar.sh</code> y configurar HTTPS. Las notificaciones push (HU-19) se completan después, porque necesitan HTTPS.</p>
+  <p class="nota"><b>Nota:</b> la máquina virtual de OCI no se instaló para esta entrega; queda planeada a futuro y la carpeta <code>despliegue/</code> ya tiene todo para hacerlo. Para la demo en clase se usó un túnel de Cloudflare desde una laptop (<code>iniciar-demo-publica.bat</code>).</p>
 
-  <p class="pie">Documento generado el 17 de noviembre de 2026 · Equipo HuellApp</p>
+  <p class="pie">Actualizado el 26 de noviembre de 2026 · Equipo Machine Learning</p>
 </body>
 </html>

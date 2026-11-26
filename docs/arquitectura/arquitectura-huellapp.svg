@@ -72,7 +72,7 @@
   <g class="gris">
     <rect x="510" y="145" width="150" height="56" rx="8"/>
     <text class="t" x="585" y="164">Gemini</text>
-    <text class="s" x="585" y="183">Fotos y KIRO</text>
+    <text class="s" x="585" y="183">7 funciones de IA</text>
   </g>
   <g class="gris">
     <rect x="510" y="211" width="150" height="56" rx="8"/>
@@ -90,9 +90,9 @@
     <text class="s" x="585" y="381">Mapas (Leaflet)</text>
   </g>
   <g class="gris">
-    <rect x="510" y="409" width="150" height="56" rx="8" stroke-dasharray="4 3"/>
+    <rect x="510" y="409" width="150" height="56" rx="8"/>
     <text class="t" x="585" y="428">Firebase</text>
-    <text class="s" x="585" y="447">Push (pendiente)</text>
+    <text class="s" x="585" y="447">Notificaciones push</text>
   </g>
 
   <!-- Leyenda -->
@@ -101,6 +101,5 @@
     <rect x="125" y="488" width="12" height="12" rx="2" fill="#EAF3DE" stroke="#3B6D11"/><text x="143" y="498">Partes de la API</text>
     <rect x="250" y="488" width="12" height="12" rx="2" fill="#FAECE7" stroke="#993C1D"/><text x="268" y="498">Base de datos</text>
     <rect x="360" y="488" width="12" height="12" rx="2" fill="#F1EFE8" stroke="#5F5E5A"/><text x="378" y="498">Servicio externo</text>
-    <rect x="480" y="488" width="12" height="12" rx="2" fill="#F1EFE8" stroke="#5F5E5A" stroke-dasharray="3 2"/><text x="498" y="498">Pendiente</text>
   </g>
 </svg>

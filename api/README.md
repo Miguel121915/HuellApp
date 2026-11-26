@@ -249,7 +249,7 @@ Las pruebas **borran y vuelven a crear** su propio esquema en cada corrida, así
 3. En tu `api/.env`: `DB_TEST_USER=HUELLAPP_TEST` y `DB_TEST_PASS=` con esa contraseña.
 4. Instala Node.js y corre `php artisan test` dentro de `api/`.
 
-Las pruebas viven en `pruebas/api.test.js` (25 pruebas por HTTP). Durante las pruebas la verificación en dos pasos
+Las pruebas viven en `pruebas/api.test.js` (31 pruebas por HTTP). Durante las pruebas la verificación en dos pasos
 se apaga para poder entrar con las cuentas demo. Las de IA (KIRO, resumen, guía, borrador, moderación) usan la clave
 real de Gemini si hay; solo revisan la forma de la respuesta, así que también pasan sin IA.
 Lista de pruebas a mano por rol: [`../docs/pruebas-manuales.md`](../docs/pruebas-manuales.md).

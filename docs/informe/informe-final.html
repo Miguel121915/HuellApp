@@ -79,7 +79,7 @@
   </div>
   <table class="datos">
     <tr><td>Proyecto</td><td>HuellApp: app móvil y web de adopción de mascotas con asistente e inteligencia artificial</td></tr>
-    <tr><td>Equipo</td><td>WORK MACHINES</td></tr>
+    <tr><td>Equipo</td><td>Machine Learning</td></tr>
     <tr><td>Integrantes</td><td>Morales Zamora Giovanni<br>Ortega Gonzalez Evelin Citlalli<br>Peña Dueñas Miguel Angel (Scrum Master)<br>Solís García Fany Sarai</td></tr>
     <tr><td>Grupo</td><td>701-V</td></tr>
     <tr><td>Docente</td><td>Del Prado Lopez Jovan</td></tr>
@@ -119,7 +119,7 @@
   <div class="caja">
     <b>Documentos que acompañan este informe</b> (todos en el repositorio):
     especificación de requerimientos <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/Requerimientos-HuellApp.pdf">docs/Requerimientos-HuellApp.pdf</a>,
-    arquitectura <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/arquitectura/arquitectura-huellapp.pdf">docs/arquitectura/arquitectura-huellapp.pdf</a>,
+    documentación técnica <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/documentacion-tecnica/documentacion-tecnica-huellapp.pdf">docs/documentacion-tecnica/documentacion-tecnica-huellapp.pdf</a>, arquitectura <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/arquitectura/arquitectura-huellapp.pdf">docs/arquitectura/arquitectura-huellapp.pdf</a>, modelo relacional <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/base-de-datos/modelo-relacional-huellapp.pdf">docs/base-de-datos/modelo-relacional-huellapp.pdf</a>,
     funciones de IA <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/ia.md">docs/ia.md</a>, evaluación de la IA <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/resultados-ia.md">docs/resultados-ia.md</a>,
     manual de uso <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/manual-usuario.md">docs/manual-usuario.md</a>, referencia de la API <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/api.md">docs/api.md</a>,
     base de datos <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/base-de-datos.md">docs/base-de-datos.md</a> y pruebas manuales <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/pruebas-manuales.md">docs/pruebas-manuales.md</a>.
@@ -174,7 +174,7 @@
     <li><b>Incluye:</b> 26 requerimientos funcionales (17 MUST, 6 SHOULD, 3 COULD; 591.1 story points) para cuatro roles: visitante, usuario, refugio y administrador. Siete funciones usan IA (tabla del §9).</li>
     <li><b>Requisitos no funcionales:</b> sesión con JWT, verificación en dos pasos para refugio y administrador, bloqueo por intentos, documentos privados, privacidad ante la IA, respaldo sin IA, tiempos máximos y límites de uso (RNF-01 a RNF-14).</li>
     <li><b>Restricciones:</b> Flutter para la app; API en PHP; Oracle Autonomous Database en la nube de la escuela (OCI); Gemini en su capa gratuita, con cuota por minuto y por día; entrega el 20 de noviembre de 2026.</li>
-    <li><b>Fuera de alcance:</b> búsqueda en lenguaje natural (HU-6) y pantalla de recomendaciones personalizadas (HU-21). Las notificaciones push (HU-19) y el despliegue en la nube (HU-25) quedaron en proceso.</li>
+    <li><b>Fuera de alcance:</b> búsqueda en lenguaje natural (HU-6) y pantalla de recomendaciones personalizadas (HU-21). Las notificaciones push (HU-19) están programadas con Firebase; en producción necesitan las credenciales de Firebase y HTTPS. El despliegue en una máquina virtual de OCI (HU-25) <b>no se instaló</b> para esta entrega y se planea a futuro (§15).</li>
   </ul>
 
   <!-- 4 -->
@@ -254,9 +254,9 @@
   <h2 id="diseno">8. Diseño del sistema</h2>
   <figure>
     <img src="../arquitectura/arquitectura-huellapp.svg" alt="Diagrama de arquitectura de HuellApp">
-    <figcaption>Figura 1. Componentes de HuellApp y su flujo. Detalle en <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/arquitectura/arquitectura-huellapp.pdf">docs/arquitectura/arquitectura-huellapp.pdf</a>; modelo de datos en <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/base-de-datos.md">docs/base-de-datos.md</a>.</figcaption>
+    <figcaption>Figura 1. Componentes de HuellApp y su flujo. Detalle en <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/arquitectura/arquitectura-huellapp.pdf">docs/arquitectura/arquitectura-huellapp.pdf</a>; modelo relacional por rol en <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/base-de-datos/modelo-relacional-huellapp.pdf">docs/base-de-datos/modelo-relacional-huellapp.pdf</a> y tablas en <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/base-de-datos.md">docs/base-de-datos.md</a>.</figcaption>
   </figure>
-  <p>Dos clientes (la app Flutter y el sitio web) hablan solo con la API en PHP. La API es la única que se conecta a Oracle y a Gemini. Las tareas pesadas de IA corren en segundo plano para que nadie espere.</p>
+  <p>Dos clientes (la app Flutter y el sitio web) hablan solo con la API en PHP. La API es la única que se conecta a Oracle y a Gemini. Las tareas pesadas de IA corren en segundo plano para que nadie espere. La descripción completa de la arquitectura, la base de datos (22 tablas), la API (105 rutas en 16 módulos), la seguridad y la instalación está en la <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/documentacion-tecnica/documentacion-tecnica-huellapp.pdf">documentación técnica</a>.</p>
 </section>
 
 <!-- 9 -->
@@ -289,6 +289,9 @@
     <tr><td>Oracle Autonomous Database (OCI)</td><td>Base en la nube de la escuela, compartida por todo el equipo y accesible desde la demo.</td></tr>
     <tr><td>JWT y TOTP (Google Authenticator)</td><td>Sesión sin estado y verificación en dos pasos para cuentas sensibles.</td></tr>
     <tr><td>OpenStreetMap con flutter_map y Leaflet</td><td>Mapas gratuitos y abiertos para refugios y alertas.</td></tr>
+    <tr><td>Firebase Cloud Messaging</td><td>Notificaciones push aunque la app o la página estén cerradas.</td></tr>
+    <tr><td>Gmail (SMTP)</td><td>Códigos para verificar el correo y recuperar la contraseña, sin costo.</td></tr>
+    <tr><td>Cloudflare Turnstile y Cloudflare Tunnel</td><td>CAPTCHA contra robots en el registro y el login; túnel gratuito para la demo pública en clase.</td></tr>
     <tr><td>Notion y GitHub</td><td>Backlog de Scrum y control de versiones.</td></tr>
   </table>
 </section>
@@ -317,7 +320,7 @@
   <ul>
     <li><b>Código fuente completo:</b> <a href="https://github.com/Miguel121915/HuellApp/tree/integracion/web-api-oracle">repositorio en GitHub</a>, rama <code>integracion/web-api-oracle</code>.</li>
     <li><b>Dependencias:</b> <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/pubspec.yaml">pubspec.yaml</a> y <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/pubspec.lock">pubspec.lock</a> (Flutter); PHP 8.1 con <code>oci8</code> y <code>pdo_oci</code> y Oracle Instant Client (<a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/api/README.md">api/README.md</a>); Node.js solo para las pruebas automáticas.</li>
-    <li><b>Instalación y ejecución:</b> <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/README.md">README.md</a> (demo con <code>iniciar-demo.bat</code>), <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/api/README.md">api/README.md</a>, <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/sitio-web/README.md">sitio-web/README.md</a> y despliegue en <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/despliegue/README.md">despliegue/README.md</a>.</li>
+    <li><b>Instalación y ejecución:</b> <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/documentacion-tecnica/documentacion-tecnica-huellapp.pdf">documentación técnica §12</a>, <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/README.md">README.md</a> (demo con <code>iniciar-demo.bat</code>), <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/api/README.md">api/README.md</a>, <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/sitio-web/README.md">sitio-web/README.md</a> y despliegue en <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/despliegue/README.md">despliegue/README.md</a>.</li>
     <li><b>Configuración:</b> copiar <code>api/.env.example</code> como <code>api/.env</code> y llenar los datos de Oracle y la clave de Gemini. Esos secretos y el wallet de Oracle se entregan aparte, nunca en el repositorio.</li>
     <li><b>Cuentas demo</b> (contraseña <code>Demo1234</code>): <code>ana@huellapp.mx</code> (usuario), <code>refugio@huellapp.mx</code> (refugio) y <code>admin@huellapp.mx</code> (administrador).</li>
   </ul>
@@ -327,7 +330,7 @@
 <section>
   <h2 id="pruebas">12. Pruebas</h2>
   <ul>
-    <li><b>29 pruebas automáticas por HTTP</b> en <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/api/pruebas/api.test.js">api/pruebas/api.test.js</a> (<code>php artisan test</code>). Incluyen casos válidos y <b>casos inválidos o límite</b>: login incorrecto y bloqueo tras varios intentos, correos repetidos, códigos equivocados, archivos falsos, datos inválidos en el perfil, roles sin permiso, refugios pendientes, acceso a datos de otro refugio y KIRO sin datos privados para visitantes. Las de IA también pasan sin IA, porque revisan el respaldo.</li>
+    <li><b>31 pruebas automáticas por HTTP</b> en <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/api/pruebas/api.test.js">api/pruebas/api.test.js</a> (<code>php artisan test</code>). Incluyen casos válidos y <b>casos inválidos o límite</b>: login incorrecto y bloqueo tras varios intentos, correos repetidos, códigos equivocados, archivos falsos, datos inválidos en el perfil, roles sin permiso, refugios pendientes, acceso a datos de otro refugio y KIRO sin datos privados para visitantes. Las de IA también pasan sin IA, porque revisan el respaldo.</li>
     <li><b>Validación de entradas</b> en <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/api/src/Validar.php">api/src/Validar.php</a>: los errores se responden con mensajes en español, sin fallos no controlados.</li>
     <li><b>Pruebas manuales por rol</b> en <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/docs/pruebas-manuales.md">docs/pruebas-manuales.md</a>.</li>
     <li><b>Evaluación de la IA</b> con <code>php artisan ia:evaluar</code>: 74 casos con entrada, salida esperada y salida obtenida. Resultado completo en <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/api/evaluacion/resultados/ultima.json">api/evaluacion/resultados/ultima.json</a>; tablas caso por caso en el <a href="#anexo">Anexo</a>.</li>
@@ -398,7 +401,8 @@
     <li><b>La IA no es determinista:</b> en otra corrida algún resultado puede cambiar; por eso la evaluación se puede repetir.</li>
     <li><b>Dependencia de internet y de la cuota gratuita:</b> un corte o la saturación activa el respaldo sin IA, que es menos preciso.</li>
     <li><b>Coincidencias por foto sin medir</b> con fotos reales.</li>
-    <li><b>Errores conocidos:</b> la comparación de texto da falsas alarmas entre especies; KIRO con respaldo responde de forma genérica; las notificaciones push y el despliegue quedaron en proceso.</li>
+    <li><b>Errores conocidos:</b> la comparación de texto da falsas alarmas entre especies; KIRO con respaldo responde de forma genérica; las notificaciones push requieren credenciales de Firebase y HTTPS en producción.</li>
+    <li><b>Despliegue:</b> la máquina virtual de OCI no se instaló para esta entrega; se planea a futuro (la carpeta <a href="https://github.com/Miguel121915/HuellApp/blob/integracion/web-api-oracle/despliegue/README.md">despliegue/</a> ya tiene la guía y los scripts). La demo en clase se publicó con un túnel de Cloudflare desde una laptop.</li>
     <li><b>Condiciones de uso:</b> requiere conexión a internet; la IA sugiere y una persona decide (aprobar adopciones, quitar publicaciones); los consejos de cuidado no sustituyen al veterinario.</li>
   </ul>
 </section>
@@ -436,7 +440,7 @@
     <li>Medir las coincidencias por foto con fotos reales etiquetadas y ajustar el umbral con esos resultados.</li>
     <li>Ampliar los conjuntos de evaluación (cientos de casos, textos reales anonimizados) para que las métricas sean estadísticamente sólidas.</li>
     <li>Quitar el nombre de la persona de las instrucciones de KIRO (hallazgo del §16).</li>
-    <li>Terminar las notificaciones push y el despliegue en la nube (HU-19 y HU-25).</li>
+    <li>Instalar la máquina virtual en OCI con dominio y HTTPS (planeado a futuro, HU-25) y activar ahí las notificaciones push.</li>
     <li>Agregar una encuesta de satisfacción para medir la utilidad percibida de KIRO, no solo su forma.</li>
     <li>Evaluar un modelo de visión propio o local para no depender de la cuota de un proveedor.</li>
   </ol>
