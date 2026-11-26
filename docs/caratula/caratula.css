@@ -1,0 +1,27 @@
+/* Carátula común de los documentos de HuellApp (informe, arquitectura, modelo relacional).
+   Colores y tipografías de la app. Se usa con <section class="caratula"> … </section>. */
+@font-face { font-family: "Fredoka"; src: url("../../assets/fonts/Fredoka-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Fredoka"; src: url("../../assets/fonts/Fredoka-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("../../assets/fonts/Inter-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Inter"; src: url("../../assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url("../../assets/fonts/Inter-Bold.ttf"); font-weight: 700; }
+
+.caratula { height: 244mm; display: flex; flex-direction: column; font-family: "Inter", "Segoe UI", Arial, sans-serif; color: #14312e; break-after: page; page-break-after: always; }
+.caratula .escuela { display: flex; align-items: center; gap: 14pt; padding-bottom: 10pt; border-bottom: 4pt solid #75e6da; }
+.caratula .escuela img { height: 66pt; width: auto; }
+.caratula .escuela .utyp { height: 40pt; }
+.caratula .escuela .textos { flex: 1; text-align: center; }
+.caratula .universidad { font-family: "Fredoka", "Segoe UI", sans-serif; font-weight: 700; font-size: 17pt; color: #1b4f4a; margin: 0; }
+.caratula .division { font-size: 9.5pt; font-weight: 600; color: #0f6e63; margin: 2pt 0 0; text-transform: uppercase; letter-spacing: .4pt; }
+.caratula .carrera { font-size: 9pt; color: #3f5f5b; margin: 2pt 0 0; }
+.caratula .centro { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 10pt 0; }
+.caratula .centro .logo-app { width: 110pt; margin-bottom: 10pt; }
+.caratula .materia { display: inline-block; background: #e7e7f8; color: #5b5bb0; border-radius: 999px; padding: 3pt 14pt; font-weight: 700; font-size: 10.5pt; margin: 0 0 12pt; }
+.caratula .titulo-doc { font-family: "Fredoka", "Segoe UI", sans-serif; font-weight: 700; font-size: 30pt; line-height: 1.1; color: #1b4f4a; margin: 0; }
+.caratula .subtitulo { font-size: 11.5pt; color: #3f5f5b; margin: 8pt 0 0; max-width: 420pt; }
+.caratula .ficha { background: #e6f8f5; border: 1.5pt solid #9ed9d1; border-radius: 16pt; padding: 12pt 18pt; margin: 0 auto; width: 88%; font-size: 10.5pt; }
+.caratula .ficha table { width: 100%; border-collapse: collapse; margin: 0; font-size: 10.5pt; }
+.caratula .ficha td { border: 0 !important; background: transparent !important; padding: 3.5pt 4pt; vertical-align: top; color: #14312e; }
+.caratula .ficha td:first-child { width: 30%; font-weight: 700; color: #1b4f4a; }
+.caratula .pie-caratula { margin-top: 12pt; text-align: center; font-size: 9pt; color: #5b7470; }
+.caratula .huellas { color: #5b5bb0; letter-spacing: 6pt; }
